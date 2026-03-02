@@ -1,0 +1,51 @@
+Tests Thunder Client — MAGASIN (Catalogue + Stock du jour)
+
+Header commun:
+Authorization: Bearer <TOKEN_MAGASIN>
+Content-Type: application/json
+
+Ordre conseillé des tests:
+1) POST /api/auth/login (MAGASIN)
+2) GET /api/store/me/catalog
+3) POST /api/store/me/stocks
+4) GET /api/store/me/stocks?date=YYYY-MM-DD
+5) Test sécurité: productId hors catalogue actif
+
+1) LOGIN MAGASIN
+POST /api/auth/login
+{
+  "email": "magasin@tonny.com",
+  "password": "Magasin123"
+}
+
+2) GET catalogue magasin connecté
+GET /api/store/me/catalog
+
+3) POST stocks (format objet date + items)
+POST /api/store/me/stocks
+{
+  "date": "2026-03-02",
+  "items": [
+    { "productId": 1, "quantity": 10 },
+    { "productId": 2, "quantity": 0 }
+  ]
+}
+
+4) POST stocks (format bonus tableau direct, date par défaut = aujourd'hui)
+POST /api/store/me/stocks
+[
+  { "productId": 1, "quantity": 8.5 },
+  { "productId": 2, "quantity": 0 }
+]
+
+5) GET stocks du jour
+GET /api/store/me/stocks?date=2026-03-02
+
+6) TEST SÉCURITÉ (doit refuser 400)
+POST /api/store/me/stocks
+{
+  "date": "2026-03-02",
+  "items": [
+    { "productId": 99999, "quantity": 5 }
+  ]
+}

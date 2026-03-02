@@ -1,0 +1,45 @@
+Tests Thunder Client — VENDEUR (Catalogue par magasin)
+
+Header commun:
+Authorization: Bearer <TOKEN_VENDEUR>
+Content-Type: application/json
+
+Ordre conseillé des tests:
+1) POST /api/auth/login (VENDEUR)
+2) GET /api/vendor/products
+3) GET /api/vendor/stores
+4) GET /api/vendor/stores/:storeId/catalog
+5) POST /api/vendor/stores/:storeId/catalog
+6) GET /api/vendor/stores/:storeId/catalog (vérification)
+
+1) LOGIN VENDEUR
+POST /api/auth/login
+{
+  "email": "vendeur@jardins.local",
+  "password": "Vendeur123!"
+}
+
+2) GET produits actifs
+GET /api/vendor/products
+
+3) GET magasins actifs
+GET /api/vendor/stores
+
+4) GET catalogue magasin
+GET /api/vendor/stores/1/catalog
+
+5) POST catalog “envoyer” (format objet avec items)
+POST /api/vendor/stores/1/catalog
+{
+  "items": [
+    { "productId": 1, "price": 2.5, "active": 1 },
+    { "productId": 2, "price": 1.99, "active": 1 }
+  ]
+}
+
+6) POST catalog “envoyer” (bonus format tableau direct)
+POST /api/vendor/stores/1/catalog
+[
+  { "productId": 1, "price": 2.8, "active": 1 },
+  { "productId": 2, "price": 0, "active": 0 }
+]

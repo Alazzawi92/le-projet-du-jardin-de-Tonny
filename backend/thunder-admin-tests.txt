@@ -1,0 +1,86 @@
+Tests Thunder Client — ADMIN CRUD (Les Jardins de Tonny)
+
+Header commun (toutes routes admin):
+Authorization: Bearer <TOKEN_ADMIN>
+Content-Type: application/json
+
+Ordre conseillé des tests:
+1) POST /api/auth/login (ADMIN) pour récupérer le token
+2) POST /api/admin/stores
+3) POST /api/admin/products
+4) POST /api/admin/users (role MAGASIN lié au store créé)
+5) GET listes actives
+6) PUT update ressources
+7) DELETE soft delete
+8) GET ?includeInactive=1 pour vérifier les inactifs
+
+1) LOGIN ADMIN
+POST /api/auth/login
+{
+  "email": "admin@jardins.local",
+  "password": "Admin123!"
+}
+
+2) USERS
+POST /api/admin/users
+{
+  "name": "Magasin Test User",
+  "email": "magasin.test@jardins.local",
+  "password": "Magasin123!",
+  "role": "MAGASIN",
+  "store_id": 1,
+  "active": 1
+}
+
+PUT /api/admin/users/:id
+{
+  "name": "Magasin Test User Modifié",
+  "role": "MAGASIN",
+  "store_id": 1,
+  "active": 1
+}
+
+3) STORES
+POST /api/admin/stores
+{
+  "name": "Magasin Vieux Port",
+  "city": "La Rochelle",
+  "active": 1
+}
+
+PUT /api/admin/stores/:id
+{
+  "name": "Magasin Vieux Port 2",
+  "city": "La Rochelle",
+  "active": 1
+}
+
+4) PRODUCTS
+POST /api/admin/products
+{
+  "name": "Tomate",
+  "unit": "kg",
+  "active": 1
+}
+
+PUT /api/admin/products/:id
+{
+  "name": "Tomate Grappe",
+  "unit": "kg",
+  "active": 1
+}
+
+5) LISTS
+GET /api/admin/users
+GET /api/admin/stores
+GET /api/admin/products
+
+6) SOFT DELETE
+DELETE /api/admin/users/:id
+DELETE /api/admin/stores/:id
+DELETE /api/admin/products/:id
+
+7) INACTIFS
+GET /api/admin/users?includeInactive=1
+GET /api/admin/stores?includeInactive=1
+GET /api/admin/products?includeInactive=1

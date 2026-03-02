@@ -1,0 +1,40 @@
+THUNDER CLIENT - EXEMPLES AUTH (Les Jardins de Tonny)
+
+========================================
+1) LOGIN ADMIN
+========================================
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@jardins.local",
+  "password": "Admin123!"
+}
+
+========================================
+2) LOGIN VENDEUR
+========================================
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "vendeur@jardins.local",
+  "password": "Vendeur123!"
+}
+
+========================================
+3) LOGIN MAGASIN
+========================================
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "magasin@jardins.local",
+  "password": "Magasin123!"
+}
+
+========================================
+4) ME (avec token)
+========================================
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer <TOKEN_RECUPERE_APRES_LOGIN>

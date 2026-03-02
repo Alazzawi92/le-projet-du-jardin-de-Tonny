@@ -1,0 +1,28 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.default {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.success {
+  background: rgba(47, 125, 50, 0.14);
+  color: var(--primary-strong);
+}
+
+.warning {
+  background: rgba(244, 185, 66, 0.2);
+  color: #7f5a06;
+}
+
+.danger {
+  background: rgba(186, 45, 45, 0.16);
+  color: var(--danger);
+}
