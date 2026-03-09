@@ -15,7 +15,9 @@ const getStoreById = async (id) => {
   return store;
 };
 
-const createStore = async ({ name, city, active = 1 }) => {
+const createStore = async (payload = {}) => {
+  const { name, city, active = 1 } = payload;
+
   if (!name || !city) {
     throw new AppError('name et city sont requis', 400);
   }
@@ -32,7 +34,7 @@ const createStore = async ({ name, city, active = 1 }) => {
   });
 };
 
-const updateStore = async (id, payload) => {
+const updateStore = async (id, payload = {}) => {
   const currentStore = await adminStoresRepo.findById(id);
   if (!currentStore) {
     throw new AppError('Magasin introuvable', 404);

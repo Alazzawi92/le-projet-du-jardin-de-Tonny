@@ -3,6 +3,7 @@ import api from '../../api/axios'
 import { Button, Card, Input, Table } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
 import grid from '../../styles/grid.module.css'
+import { formatDateTimeFr } from '../../utils/date'
 
 const Dashboard = () => {
   const { user } = useAuth()
@@ -139,7 +140,11 @@ const Dashboard = () => {
             { key: 'productName', label: 'Produit' },
             { key: 'unit', label: 'Unité' },
             { key: 'quantity', label: 'Quantité' },
-            { key: 'date', label: 'Date' },
+            {
+              key: 'date',
+              label: 'Date',
+              render: (row) => formatDateTimeFr(row.date),
+            },
           ]}
           rows={stocks}
         />

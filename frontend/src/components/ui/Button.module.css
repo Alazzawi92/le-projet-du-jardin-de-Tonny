@@ -25,3 +25,10 @@
   background: var(--danger);
   color: #fff;
 }
+
+@media (max-width: 375px) {
+  .button {
+    padding: 9px 12px;
+    font-size: 0.86rem;
+  }
+}

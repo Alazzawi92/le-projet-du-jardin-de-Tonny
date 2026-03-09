@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../../api/axios'
 import { Badge, Button, Card, Table } from '../../components/ui'
+import { downloadCsv } from '../../utils/csv'
 
 const ChooseStore = () => {
   const navigate = useNavigate()
@@ -22,8 +23,33 @@ const ChooseStore = () => {
     loadStores()
   }, [])
 
+  const handleDownloadStores = () => {
+    downloadCsv({
+      fileName: 'vendeur-magasins.csv',
+      columns: [
+        { key: 'id', label: 'ID' },
+        { key: 'name', label: 'Nom' },
+        { key: 'city', label: 'Ville' },
+        { key: 'active', label: 'Statut' },
+      ],
+      rows: stores.map((store) => ({
+        id: store.id,
+        name: store.name,
+        city: store.city,
+        active: store.active ? 'Actif' : 'Inactif',
+      })),
+    })
+  }
+
   return (
-    <Card title="Vendeur - Choisir un magasin">
+    <Card
+      title="Vendeur - Choisir un magasin"
+      actions={(
+        <Button type="button" variant="secondary" onClick={handleDownloadStores}>
+          Telecharger CSV
+        </Button>
+      )}
+    >
       {error ? <p>{error}</p> : null}
       <Table
         columns={[

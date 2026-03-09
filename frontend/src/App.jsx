@@ -21,7 +21,7 @@ function App() {
     <>
       <Navbar />
       <div className="siteTitleBlock">
-        <h1 className="siteTitle">Le Jardin de Tonny</h1>
+        <h1 className="siteTitle">Le Jardin de Tonnay</h1>
         <p className="siteSubtitle">Plateforme de gestion &amp; site professionnel</p>
       </div>
       <Routes>

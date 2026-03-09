@@ -16,7 +16,9 @@ const getProductById = async (id) => {
   return product;
 };
 
-const createProduct = async ({ name, unit = 'piece', active = 1 }) => {
+const createProduct = async (payload = {}) => {
+  const { name, unit = 'piece', active = 1 } = payload;
+
   if (!name) {
     throw new AppError('name est requis', 400);
   }
@@ -37,7 +39,7 @@ const createProduct = async ({ name, unit = 'piece', active = 1 }) => {
   });
 };
 
-const updateProduct = async (id, payload) => {
+const updateProduct = async (id, payload = {}) => {
   const currentProduct = await adminProductsRepo.findById(id);
   if (!currentProduct) {
     throw new AppError('Produit introuvable', 404);

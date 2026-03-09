@@ -75,3 +75,31 @@
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+@media (max-width: 375px) {
+  .siteTitleBlock {
+    margin: 16px 12px;
+  }
+
+  .siteTitle {
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .siteSubtitle {
+    font-size: 0.9rem;
+  }
+
+  .loginPage {
+    padding: 0 12px 16px;
+  }
+
+  .loginCard {
+    max-width: 100%;
+  }
+
+  .appFooter {
+    padding: 12px;
+    font-size: 0.78rem;
+  }
+}

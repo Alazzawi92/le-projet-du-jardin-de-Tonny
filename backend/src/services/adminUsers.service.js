@@ -32,7 +32,16 @@ const getUserById = async (id) => {
   return user;
 };
 
-const createUser = async ({ name, email, password, role, store_id, active = 1 }) => {
+const createUser = async (payload = {}) => {
+  const {
+    name,
+    email,
+    password,
+    role,
+    store_id,
+    active = 1,
+  } = payload;
+
   if (!name || !email || !password || !role) {
     throw new AppError('name, email, password et role sont requis', 400);
   }
@@ -63,7 +72,7 @@ const createUser = async ({ name, email, password, role, store_id, active = 1 })
   });
 };
 
-const updateUser = async (id, payload) => {
+const updateUser = async (id, payload = {}) => {
   const currentUser = await adminUsersRepo.findById(id);
 
   if (!currentUser) {

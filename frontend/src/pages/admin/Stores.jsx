@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import api from '../../api/axios'
 import { Badge, Button, Card, Input, Table } from '../../components/ui'
 import grid from '../../styles/grid.module.css'
+import { downloadCsv } from '../../utils/csv'
 
 const Stores = () => {
   const [stores, setStores] = useState([])
@@ -104,8 +105,38 @@ const Stores = () => {
     }
   }
 
+  const handleDownloadStores = () => {
+    downloadCsv({
+      fileName: 'admin-magasins.csv',
+      columns: [
+        { key: 'id', label: 'ID' },
+        { key: 'name', label: 'Nom' },
+        { key: 'city', label: 'Ville' },
+        { key: 'account', label: 'Compte' },
+        { key: 'active', label: 'Statut' },
+      ],
+      rows: stores.map((store) => ({
+        id: store.id,
+        name: store.name,
+        city: store.city,
+        account: store.has_magasin_account ? 'Existe' : 'Absent',
+        active: store.active ? 'Actif' : 'Inactif',
+      })),
+    })
+  }
+
   return (
-    <Card title="Admin - Magasins" actions={<Badge>CRUD</Badge>}>
+    <Card
+      title="Admin - Magasins"
+      actions={(
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Badge>CRUD</Badge>
+          <Button type="button" variant="secondary" onClick={handleDownloadStores}>
+            Telecharger CSV
+          </Button>
+        </div>
+      )}
+    >
       <form onSubmit={handleSubmit} className={grid.grid3} style={{ marginBottom: 12 }}>
         <Input label="Nom" value={form.name} onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))} required />
         <Input label="Ville" value={form.city} onChange={(event) => setForm((prev) => ({ ...prev, city: event.target.value }))} required />

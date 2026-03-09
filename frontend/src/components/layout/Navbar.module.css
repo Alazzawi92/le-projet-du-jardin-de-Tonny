@@ -45,3 +45,40 @@
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+@media (max-width: 375px) {
+  .bar {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand {
+    width: 100%;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .links {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .link {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+  }
+
+  .right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .role {
+    font-size: 0.78rem;
+  }
+}

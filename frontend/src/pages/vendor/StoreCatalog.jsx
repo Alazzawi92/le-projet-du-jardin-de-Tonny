@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import api from '../../api/axios'
 import { Button, Card, Input, Table } from '../../components/ui'
 import grid from '../../styles/grid.module.css'
+import { downloadCsv } from '../../utils/csv'
 
 const StoreCatalog = () => {
   const navigate = useNavigate()
@@ -35,10 +36,11 @@ const StoreCatalog = () => {
       const initialState = {}
       productsList.forEach((product) => {
         const current = catalogList.find((item) => Number(item.product_id) === Number(product.id))
+        const quantityValue = current ? Number(current.quantity ?? 0) : 0
         initialState[product.id] = {
           price: current ? String(current.price) : '',
           quantity: current ? String(current.quantity ?? 0) : '',
-          active: current ? Number(current.active) === 1 : true,
+          active: quantityValue > 0,
         }
       })
 
@@ -79,10 +81,10 @@ const StoreCatalog = () => {
           && !Number.isNaN(Number(entry.quantity))
       })
       .map((product) => ({
+        quantity: Number(catalogState[product.id].quantity),
         productId: product.id,
         price: Number(catalogState[product.id].price),
-        quantity: Number(catalogState[product.id].quantity),
-        active: catalogState[product.id].active ? 1 : 0,
+        active: Number(catalogState[product.id].quantity) > 0 ? 1 : 0,
       }))
 
     try {
@@ -94,6 +96,28 @@ const StoreCatalog = () => {
     }
   }
 
+  const handleDownloadStoreProducts = () => {
+    downloadCsv({
+      fileName: `magasin-${storeId}-produits-envoyes.csv`,
+      columns: [
+        { key: 'product_id', label: 'Produit ID' },
+        { key: 'name', label: 'Produit' },
+        { key: 'unit', label: 'Unite' },
+        { key: 'price', label: 'Prix' },
+        { key: 'quantity', label: 'Quantite envoyee' },
+        { key: 'active', label: 'Statut' },
+      ],
+      rows: currentCatalog.map((item) => ({
+        product_id: item.product_id,
+        name: item.name,
+        unit: item.unit,
+        price: item.price,
+        quantity: item.quantity,
+        active: Number(item.active) === 1 ? 'Actif' : 'Inactif',
+      })),
+    })
+  }
+
   return (
     <Card title={`Vendeur - ${storeName || `Magasin #${storeId}`}`}>
       <form onSubmit={submitCatalog} style={{ display: 'grid', gap: 12, marginBottom: 16 }}>
@@ -102,6 +126,15 @@ const StoreCatalog = () => {
           <Button type="submit">Envoyer</Button>
           <Button type="button" variant="secondary" onClick={() => navigate(`/vendor/stores/${storeId}/history`)}>
             Voir historique
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={handleDownloadStoreProducts}
+            disabled={currentCatalog.length === 0}
+            title={currentCatalog.length === 0 ? 'Le magasin na pas encore recu de produits' : 'Telecharger les produits du magasin'}
+          >
+            Telecharger produits
           </Button>
         </div>
       </form>
@@ -148,7 +181,14 @@ const StoreCatalog = () => {
                 min="0"
                 step="0.01"
                 value={catalogState[row.id]?.quantity ?? ''}
-                onChange={(event) => handleChange(row.id, { quantity: event.target.value })}
+                onChange={(event) => {
+                  const quantity = event.target.value
+                  const numericQuantity = Number(quantity)
+                  handleChange(row.id, {
+                    quantity,
+                    active: !Number.isNaN(numericQuantity) && numericQuantity > 0,
+                  })
+                }}
                 placeholder="0"
                 style={{ width: 120 }}
               />
@@ -157,13 +197,18 @@ const StoreCatalog = () => {
           {
             key: 'active',
             label: 'Actif',
-            render: (row) => (
-              <input
-                type="checkbox"
-                checked={Boolean(catalogState[row.id]?.active)}
-                onChange={(event) => handleChange(row.id, { active: event.target.checked })}
-              />
-            ),
+            render: (row) => {
+              const isChecked = Boolean(catalogState[row.id]?.active)
+              return (
+                <input
+                  type="checkbox"
+                  className={`${grid.checkbox} ${isChecked ? grid.checkboxChecked : grid.checkboxUnchecked}`}
+                  checked={isChecked}
+                  readOnly
+                  onClick={(event) => event.preventDefault()}
+                />
+              )
+            },
           },
         ]}
         rows={products}

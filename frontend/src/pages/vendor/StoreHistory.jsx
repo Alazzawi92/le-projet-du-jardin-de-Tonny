@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom'
 import api from '../../api/axios'
 import { Button, Card, Input, Table } from '../../components/ui'
 import grid from '../../styles/grid.module.css'
+import { downloadCsv } from '../../utils/csv'
+import { formatDateTimeFr } from '../../utils/date'
 
 const StoreHistory = () => {
   const navigate = useNavigate()
@@ -11,6 +13,41 @@ const StoreHistory = () => {
   const [historyDate, setHistoryDate] = useState(new Date().toISOString().slice(0, 10))
   const [stocksHistory, setStocksHistory] = useState([])
   const [error, setError] = useState('')
+  const [isDownloading, setIsDownloading] = useState(false)
+
+  const handleDownloadHistory = async () => {
+    try {
+      setIsDownloading(true)
+      setError('')
+
+      const response = await api.get(`/api/vendor/stores/${storeId}/stocks`, {
+        params: historyDate ? { date: historyDate } : undefined,
+      })
+      const rows = response.data?.data || []
+
+      downloadCsv({
+        fileName: `historique-magasin-${storeId}-${historyDate || 'date'}.csv`,
+        columns: [
+          { key: 'product_id', label: 'Produit ID' },
+          { key: 'name', label: 'Produit' },
+          { key: 'unit', label: 'Unite' },
+          { key: 'quantity', label: 'Quantite' },
+          { key: 'date', label: 'Date' },
+        ],
+        rows: rows.map((row) => ({
+          product_id: row.product_id,
+          name: row.name,
+          unit: row.unit,
+          quantity: row.quantity,
+          date: formatDateTimeFr(row.date),
+        })),
+      })
+    } catch (err) {
+      setError(err.response?.data?.message || 'Impossible de telecharger l\'historique pour cette date')
+    } finally {
+      setIsDownloading(false)
+    }
+  }
 
   const loadStoreName = useCallback(async () => {
     try {
@@ -57,6 +94,15 @@ const StoreHistory = () => {
             Retour catalogue
           </Button>
           <Button type="button" onClick={() => loadStocksHistory(historyDate)}>Rafraîchir</Button>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={handleDownloadHistory}
+            disabled={isDownloading || stocksHistory.length === 0}
+            title={stocksHistory.length === 0 ? 'Aucun produit envoye pour cette date' : 'Telecharger l\'historique'}
+          >
+            {isDownloading ? 'Telechargement...' : 'Telecharger CSV'}
+          </Button>
         </div>
       </div>
 
@@ -68,7 +114,11 @@ const StoreHistory = () => {
           { key: 'name', label: 'Produit' },
           { key: 'unit', label: 'Unité' },
           { key: 'quantity', label: 'Quantité' },
-          { key: 'date', label: 'Date' },
+          {
+            key: 'date',
+            label: 'Date',
+            render: (row) => formatDateTimeFr(row.date),
+          },
         ]}
         rows={stocksHistory}
         emptyMessage="Aucun stock saisi pour cette date"

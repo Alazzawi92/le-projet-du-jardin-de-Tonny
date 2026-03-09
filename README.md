@@ -1,4 +1,4 @@
-# Le Jardin de Tonny
+# Le Jardin de Tonnay
 
 Plateforme full-stack de gestion multi-rôles pour un réseau de magasins, avec:
 - **Backend** Node.js/Express + MySQL
@@ -298,7 +298,7 @@ CI GitHub Actions: `/.github/workflows/ci.yml`
 
 ## 12) Branding
 
-- Titre application: **Le Jardin de Tonny**
+- Titre application: **Le Jardin de Tonnay**
 - Footer: **© 2026 Sabah Al-Azzawi | Concepteur Développeur d’Applications**
 
 ---

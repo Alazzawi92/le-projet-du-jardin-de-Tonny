@@ -12,7 +12,7 @@ const Navbar = () => {
 
   return (
     <header className={styles.bar}>
-      <div className={styles.brand}>Le Jardin de Tonny</div>
+      <div className={styles.brand}>Le Jardin de Tonnay</div>
 
       <nav className={styles.links}>
         {user?.role === 'ADMIN' ? (

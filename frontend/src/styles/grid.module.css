@@ -40,3 +40,29 @@
   outline: 2px solid rgba(47, 125, 50, 0.25);
   border-color: var(--primary);
 }
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: default;
+}
+
+.checkboxChecked {
+  accent-color: #2563eb;
+}
+
+.checkboxUnchecked {
+  accent-color: #9ca3af;
+}
+
+@media (max-width: 375px) {
+  .grid2,
+  .grid3,
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+
+  .select {
+    width: 100%;
+  }
+}
